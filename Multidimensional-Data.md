@@ -44,4 +44,16 @@ func combine<T: MultidimensionalData>(a: T, forOuterModes outerModesA: [Int],
                               calculate: (indexA: [DataSliceSubscript], indexB: [DataSliceSubscript], outerIndex: [DataSliceSubscript], sourceA: T, sourceB: T) -> [T],
                             writeOutput: (indexA: [DataSliceSubscript], indexB: [DataSliceSubscript], outerIndex: [DataSliceSubscript], inputData: [T], inout outputData: [T]) -> ())
 ```
+The `combine` function is used for operations that combine in some way two multidimensional data objects of the same type (but not necessarily with the same modes) and return one or several of these objects. It works very similarly to `performForOuterModes`, only with two input objects (`a` and `b`). The inner modes of those two objects must have the same size and order. Aside from this requirement, the outer modes are independent. We can think of the outer modes from `a` and the outer modes from `b` as getting concatenated (a before b). For every index combination of this outer modes compound `calculate` and `writeOutput` are called by the `combine` function.
+
+The `calculate` closure now has five arguments:
+- `indexA` and `indexB`: The currently affected inner modes of `a` and `b`. If the `outerIndex` cycles through the outer modes of `a`, `indexB` does not change, and vice versa.
+- `outerIndex`: The current index in the combined outer modes.
+- `sourceA` and `sourceB`: Again simply `a` and `b`, for parallel computational reasons.
+
+Again, the resulting data objects are returned. The workings of `writeOutput` should be clear.
+
+Two different kinds of tensor multiplications will serve as examples for the application of the `combine` function. First we look at `multiplyElementwise`. Here the inner modes simply get multiplied element wise. In the `calculate` step, a conventional function for element wise vector multiplication is used to multiply the value arrays of the `a` and `b` slices. The returned tensor consists of the inner modes and has the product array as values. This tensor will be written to the `outerIndex` slice of the `outputData`.
+
+The `multiply` function for tensors is a lot more sophisticated, the use of the `combine` function however is quite similar. 
     
