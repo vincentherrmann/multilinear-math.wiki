@@ -1,4 +1,3 @@
-# Multidimensional Data
 The `MultidimensionalData` protocol provides powerful tools for handling multidimensional data of any kind. An entity following the `MultidimensionalData` protocol is essentially a multidimensional array. To prevent misunderstanding, we generally try to avoid the term "dimension" (except in the name of the package and protocol). What we can think of as one layer in a nested multidimensional array, we call "mode", the number of elements in this layer is called "modeSize". 
 
 All elements of the `MultidimensionalData` object are stored in a big flat `values` array. Analogously (or as an extension) to row-major matrices, like they are used in C, the first mode is the one highest up in the hierarchy. This means, consecutive elements in the first mode are spread out with equal distance over the whole `values` array, whereas consecutive elements in the last mode are consecutive elements in `values`.
