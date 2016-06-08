@@ -6,5 +6,7 @@
 ***
 
 * [Subspace Learning](https://github.com/vincentherrmann/multilinear-math/wiki/Subspace-Learning)
+
 * Simple Machine Learning Algorithms
+
 * [Neural Networks](https://github.com/vincentherrmann/multilinear-math/wiki/Neural-Networks)
