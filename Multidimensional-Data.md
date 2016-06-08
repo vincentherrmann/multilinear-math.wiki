@@ -14,6 +14,10 @@ Getting and setting single elements is done by using a subscript with multiple I
 
 It is also possible to get and set a slice. The slice in itself is a multidimensional data object of the same type with either fewer modes, or smaller modes, or both. Arrays and ranges of Integers both can be used to define the indices in each mode contained in the slice. If a mode is completely retained in a slice, it can be indexed by the global variable `all`. If only one index of a mode is retained in the slice, this mode will vanish in the slice (it is not possible in this case to only write a single Integer, instead a range or array with count one should be used). Again, variadic arguments (`data[2...5, [3], all]`) or an argument array can be used. The array however must be preceded by the `slice:` keyword (`data[slice: [2...5, [3], all]]`). If there are less arguments than modes, the remaining last modes are retained completely.
 
+![1 mode slicing](https://github.com/vincentherrmann/multilinear-math/blob/master/Resources/Slicing3dFlat_table.jpg)
+
+![2 mode slicing](https://github.com/vincentherrmann/multilinear-math/blob/master/Resources/SlicingTwoModes3dFlat_table.jpg)
+
 This kind of syntax turns out to be a bit of a struggle with Swift generics. To allow heterogenous arrays as arguments for slicing, the `DataSliceSubscript` protocol is defined, and `Array` and `Range` are extended to follow this protocol. Under the hood, they have to be dynamically type checked. The slicing indices for a data object can be stored anyway as an `DataSliceSubscript` array.  
 
 ## perform and combine
