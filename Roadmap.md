@@ -6,4 +6,4 @@ Bullet points for the future development of this library. Roughly in chronologic
 - Implementing SVMs and other machine learning algorithms
 - Trying use in realtime audio threads.
 - Trying some GPU implementations.
-- Adding a UI for graphs.
+- Adding UI for graphs.
