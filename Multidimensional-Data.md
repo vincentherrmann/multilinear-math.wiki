@@ -4,7 +4,7 @@ All elements of the `MultidimensionalData` object are stored in a big flat `valu
 
 ![multidimensional data unfolding](https://github.com/vincentherrmann/multilinear-math/blob/master/Resources/MultilinearDataUnfolding.jpg)
 
-In a C-style nested array, the inner arrays may have various sizes in the same layer. This is not possible for this protocol. The modes can all have different sizes, but one specific mode must have the same size all the time, independent of the position in the data. We can think of a `MultidimensionalData` object as a "hypercuboid" that is not ragged.
+In a C-style nested array, the inner arrays may have various sizes in the same layer. This is not possible for this protocol. The modes can all have different sizes, but one specific mode must have the same size all the time, independent of the position in the data. We can think of a `MultidimensionalData` object as a "hypercuboid" that may not be ragged.
 
 ![nested array vs multidimensional data](https://github.com/vincentherrmann/multilinear-math/blob/master/Resources/NestedVsMultidimensional.jpg)
 
