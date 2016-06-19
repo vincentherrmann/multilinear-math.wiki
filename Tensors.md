@@ -39,7 +39,7 @@ let weightGradient = previousActivations * preactivationGradient
 ```
 The correct result is calculated in a clear, intuitive way. Because the `weight` tensor has `[prev, this]` as abstract indices, a gradient descent update could simply be `weight = weight - 0.1 * weightGradient`. If we are not sure if a tensor has the right abstract indices, or we want to consciously change them, we can just reassign them using subscripts. One useful detail detail hereby is, that, if the actual tensor has fewer modes than assigned indices, the first indices are omitted. If the tensors had no `batch` mode, this example would work just as well.   
 
-For even more flexibility regarding the number of modes of a tensor, the `.uniquelyIndexed(excludedIndices:)` method can be used to automatically create unique indices for each mode of this tensor. This comes in handy for multilinear subspace learning algorithms like the multilinear principal component analysis.
+For even more flexibility regarding the number of modes of a tensor, the `.uniquelyIndexed(excludedIndices:)` method can be used to automatically create unique indices for each mode of this tensor. This comes in handy for multilinear subspace learning algorithms like the [multilinear principal component analysis](https://github.com/vincentherrmann/multilinear-math/blob/master/Sources/MPCA.swift).
 
 ## initialization
 
