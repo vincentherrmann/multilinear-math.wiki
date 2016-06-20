@@ -4,7 +4,7 @@
 ## cost function
 The cost function evaluates the output tensor of an estimator by comparing it to a target tensor. The estimator can be any parametric tensor function. In the `costForEstimate()` method, the evaluation of an estimated tensor results in a single, non-negative scalar, the cost of the given estimate. Good estimates should result in small costs. `gradientForEstimate()` calculates the gradient of the cost with respect to the estimate. This gradient can be fed into the `gradients()` method of the estimator as starting point of gradient backpropagation.
 
-The cost function automatically provides a dedicated update method for the parameters of the estimator. This update method factors in a regularizer for each parameter. These regularizers (like for instance weight decay) can be independently set for each parameter and lie additional constraints to them during optimization.
+The cost function automatically provides a dedicated update method for the parameters of the estimator. This update method factors in a [regularizer](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/ParametricFunctions.swift#L90-L93) for each parameter. These regularizers (like for instance weight decay) can be independently set for each parameter and lie additional constraints to them during optimization.
 
 Furthermore, a method for computing the gradient with respect to each parameter of the estimator is automatically implemented: `numericalGradients()` calculates the gradients by perturbing slightly every value of every parameter separately. This of course is very computationally expensive and should only be done for checking the correctness of gradients calculated with backpropagation.
 
