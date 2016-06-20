@@ -1,7 +1,7 @@
-In this package, a tensor is a `MultidimensionalData` object, that has numbers as elements. At the moment most implementations are constrained to `Float` as element type.
+In this package, a [Tensor](https://github.com/vincentherrmann/multilinear-math/blob/master/Sources/Tensors.swift) is a `MultidimensionalData` object, that has numbers as elements. At the moment most implementations are constrained to `Float` as element type.
 
 ## tensor operations
-On the MultidimensionalData page, we've already seen examples of different operations on tensors. Many of them are very flexible and powerful, they can be used on tensors with any number of modes in any combination. The notation however is quite verbose and maybe a bit obscure. As an example, we look at how the weight gradient of a neural net layer gets computed:
+On the [MultidimensionalData page](https://github.com/vincentherrmann/multilinear-math/wiki/Multidimensional-Data), we've already seen examples of different operations on tensors. Many of them are very flexible and powerful, they can be used on tensors with any number of modes in any combination. The notation however is quite verbose and maybe a bit obscure. As an example, we look at how the weight gradient of a neural net layer gets computed:
 ```swift
 let activationDerivative = activationFunction.derivative(currentPreactivations)
 let previousActivations = previousLayer!.currentActivations
@@ -17,7 +17,7 @@ There are two constraints regarding abstract indices: First, in a single tensor,
 
 Operations based on abstract indices act differently on these modes with the same abstract index. For example, for tensor addition, subtraction, element wise multiplication and division, the modes with the same abstract index are taken as inner modes, all others as outer modes. For tensor multiplication, this corresponds to the Einstein notation: Modes with the same abstract index are summed over (`summationModes`) and vanish, the other modes remain in the product (`remainingModes`).   
 
-This allows the clear and unambiguous use of infix operators for the most common mathematical tensor operations (`+`, `-`, `°*` and `°/` for element wise multiplication and division, `*` for Einstein tensor multiplication).
+This allows the clear and unambiguous use of infix operators for the [most common mathematical tensor operations](https://github.com/vincentherrmann/multilinear-math/blob/master/Sources/TensorSyntacticOperators.swift) (`+`, `-`, `°*` and `°/` for element wise multiplication and division, `*` for Einstein tensor multiplication).
 The difference of two tensor products can therefore be written as:
 ```swift
 let difference = (t1[.i, .j] * t2[.j, .k]) - (t3[.i, .l, .k] * t4[.l])
