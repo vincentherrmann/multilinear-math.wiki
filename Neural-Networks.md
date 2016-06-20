@@ -25,3 +25,27 @@ let gradientWrtInput = layers.reverse().reduce(gradientWrtOutput) { (currentGrad
     return gradients.wrtInput
 }
 ```
+`NeuralNet` can be initialized by giving it an array of layer sizes. The weights of the feedforward layers are then automatically initialized with small random values.
+
+### cost function
+To train a neural net, we must set up a cost function, e.g. `SquaredErrorCost`. The neural net has to be the `estimator` of this cost function. For the parameters of the neural net, optional regularizers of type `ParameterRegularizer` can be set. For the weight parameters, the `ParameterDecay` regularizer might be a good idea. The cost function, and with it the neural net estimator, can be trained with stochastic gradient descent.
+
+A complete setup of a neural net, trained for recognizing MNIST digits can look like this:
+```swift
+var estimator =  NeuralNet(layerSizes: [28*28, 40, 10])
+//change the activation functions of the first two layers to rectified linear units
+estimator.layers[0].activationFunction = ReLU(secondarySlope: 0.01) 
+estimator.layers[1].activationFunction = ReLU(secondarySlope: 0.01)
+
+var neuralNetCost = SquaredErrorCost(forEstimator: estimator)
+//add parameter decay for the weights of layers 1 and 2
+let regularizer = ParameterDecay(decayRate: 0.0001)
+neuralNetCost.regularizers[0] = regularizer
+neuralNetCost.regularizers[2] = regularizer
+
+//train the neural net for 30 epochs
+stochasticGradientDescent(neuralNetCost, inputs: trainingData[.a, .b], targets: trainingLabels[.a, .c], updateRate: 0.1, minibatchSize: 50, validationCallback: ({ (epoch, estimator) -> (Bool) in
+    if(epoch >= 30) {return true} 
+    else {return false}
+}))
+```
