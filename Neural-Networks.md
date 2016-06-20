@@ -3,15 +3,15 @@ The architecture of a very simple feedforward neural net can be seen in this gra
 ![Feedforward Net](https://github.com/vincentherrmann/multilinear-math/blob/master/Resources/BackpropGraph.jpg)
 
 ### input layer
-Each layer of a neural net implements the `ParametricTensorFunction` protocol. The `NeuralNetLayer` base class can be used as an input layer. It has no parameters, the input is directly used as preactivations (denoted with the letter "a" in the graphic).    
+Each layer of a neural net implements the `ParametricTensorFunction` protocol. The [`NeuralNetLayer`](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/NeuralNetwork.swift#L12-L56) base class can be used as an input layer. It has no parameters, the input is directly used as preactivations (denoted with the letter "a" in the graphic).    
 These preactivations are fed into the `activationFunction` ("σ" in the graphic), a property of the layer. Currently available activation function are the sigmoid function, (leaky) rectified linear units, and the softplus function. The output of the activation function ("h") is stored as `currentActivation`, it will be needed when calculating the gradient. The activations are the output of this layer. For this layer, the gradient with respect to the input is calculated by multiplying the gradient of the activations with respect to the preactivations and the gradient with respect to the output (i.e. the activations). This last gradient in turn must be provided by the following layer.
 
 ### feedforward layer
-`FeedforwardLayer` is a subclass of the `NeuralNetLayer`. It has two parameters: a matrix of weights ("W" in the graphic) and a bias vector ("b"). Here the preactivations are calculated by multiplying the input with the weights and adding the bias.    
+[`FeedforwardLayer`](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/NeuralNetwork.swift#L59-L114) is a subclass of the `NeuralNetLayer`. It has two parameters: a matrix of weights ("W" in the graphic) and a bias vector ("b"). Here the preactivations are calculated by multiplying the input with the weights and adding the bias.    
 This additional step must be taken into account when calculating the gradient with respect to the input: The gradient with respect to the preactivations of this layer has to be multiplied with the weights. Also, the gradient with respect to both parameters must be calculated. The gradient with respect to the bias is simply the preactivation gradient. The weight gradient is calculated by multiplying the reactivation gradient with the input of this layer, that is the stored activations of the previous layer.
 
 ### neural net 
-All layers of a neural net are encapsulated in the `NeuralNet` class, representing the whole neural network, and also following the `ParametricTensorFunction` protocol. The different layers are stored in an array called `layers`. The parameters of the individual layers are synthesized into a flat array and taken as the various parameters of the `NeuralNet`.   
+All layers of a neural net are encapsulated in the [`NeuralNet`](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/NeuralNetwork.swift#L116-L173) class, representing the whole neural network, and also following the `ParametricTensorFunction` protocol. The different layers are stored in an array called `layers`. The parameters of the individual layers are synthesized into a flat array and taken as the various parameters of the `NeuralNet`.   
  Calculating the output of the last layer from the input of the first layer can simply be done in one line using `reduce()`:
 ```swift
 let output = layers.reduce(input, combine: {$1.output($0)})
@@ -28,7 +28,7 @@ let gradientWrtInput = layers.reverse().reduce(gradientWrtOutput) { (currentGrad
 `NeuralNet` can be initialized by giving it an array of layer sizes. The weights of the feedforward layers are then automatically initialized with small random values.
 
 ### cost function
-To train a neural net, we must set up a cost function, e.g. `SquaredErrorCost`. The neural net has to be the `estimator` of this cost function. For the parameters of the neural net, optional regularizers of type `ParameterRegularizer` can be set. For the weight parameters, the `ParameterDecay` regularizer might be a good idea. The cost function, and with it the neural net estimator, can be trained with stochastic gradient descent.
+To train a neural net, we must set up a cost function, e.g. [`SquaredErrorCost`](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/ParametricFunctions.swift#L110-L133). The neural net has to be the `estimator` of this cost function. For the parameters of the neural net, optional regularizers of type `ParameterRegularizer` can be set. For the weight parameters, the [`ParameterDecay`](https://github.com/vincentherrmann/multilinear-math/blob/0f3aca7816a7100c9c727254ca2f8fdddb2ef296/Sources/ParametricFunctions.swift#L95-L108) regularizer might be a good idea. The cost function, and with it the neural net estimator, can be trained with stochastic gradient descent.
 
 A complete setup of a neural net, trained for recognizing MNIST digits can look like this:
 ```swift
