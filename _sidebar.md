@@ -7,7 +7,7 @@
 * Applications
  * [Subspace Learning](https://github.com/vincentherrmann/multilinear-math/wiki/Subspace-Learning)
  * [Parametric Functions and Optimization](https://github.com/vincentherrmann/multilinear-math/wiki/Parametric-Functions-and-Optimization)
- * Simple Machine Learning Algorithms
+ * [Linear and Logistic Regression](https://github.com/vincentherrmann/multilinear-math/wiki/Linear-and-Logistic-Regression)
  * [Neural Networks](https://github.com/vincentherrmann/multilinear-math/wiki/Neural-Networks)
 
 * [Roadmap](https://github.com/vincentherrmann/multilinear-math/wiki/Roadmap)
