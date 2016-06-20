@@ -6,6 +6,7 @@
 
 * Applications
  * [Subspace Learning](https://github.com/vincentherrmann/multilinear-math/wiki/Subspace-Learning)
+ * [Parametric Functions and Optimization](https://github.com/vincentherrmann/multilinear-math/wiki/Parametric-Functions-and-Optimization)
  * Simple Machine Learning Algorithms
  * [Neural Networks](https://github.com/vincentherrmann/multilinear-math/wiki/Neural-Networks)
 
