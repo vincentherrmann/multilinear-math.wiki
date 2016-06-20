@@ -1,4 +1,4 @@
-Bullet points for the future development of this library. Roughly in chronological order.
+Bullet points for the future development of this library.
 - Rewrite in Swift 3. Cleaning up names, files, architecture. 
 - Adding more tests.
 - Evaluating performance. Making more controlled use of dispatching. Finding bottlenecks. Searching more efficient solutions.
