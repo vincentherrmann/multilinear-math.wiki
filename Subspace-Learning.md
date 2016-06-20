@@ -7,7 +7,7 @@ The multilinear principal component analysis (MPCA) is an extension of the conve
 
 ### uncorrelated principal component analysis
 [code](https://github.com/vincentherrmann/multilinear-math/blob/master/Sources/UMPCA.swift)   
-One potential drawback of the MPCA is, that the projected features, in contrast to the PCA, may be correlated. As an algorithm that takes advantage of the multiple modes, but nonetheless produces uncorrelated features, the uncorrelated principal component analysis (UMPCA) was introduced. The UMPCA produces a specified count of independent, uncorrelated features. These features are not organized in multiple modes, but as a vector. For each feature, algorithm creates a elementary multilinear projection (EMP), that projects the data tensor to a scalar. Again, UMPCA uses alternating partial projection, and an additional constraint ensuring independency of the features.
+One potential drawback of the MPCA is, that the projected features, in contrast to the PCA, may be correlated. As an algorithm that takes advantage of the multiple modes, but nonetheless produces uncorrelated features, the uncorrelated principal component analysis (UMPCA) was introduced. The UMPCA produces a specified count of independent, uncorrelated features. These features are not organized in multiple modes, but as a vector. For each feature, the algorithm creates a elementary multilinear projection (EMP), that projects the data tensor to a scalar. Again, UMPCA uses alternating partial projection, and an additional constraint ensuring independency of the features.
 
 Both MPCA and UMPCA produce the standard PCA when used on data with one mode.
 
