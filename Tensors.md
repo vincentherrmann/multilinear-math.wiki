@@ -22,7 +22,7 @@ The difference of two tensor products can therefore be written as:
 ```swift
 let difference = (t1[.i, .j] * t2[.j, .k]) - (t3[.i, .l, .k] * t4[.l])
 ```
-In many cases, it can be useful to store abstract indices as local variables with meaningful names, and maybe even arkdown documentation descriptions. The weights gradient in a neural net layer would look like this:
+In many cases, it can be useful to store abstract indices as local variables with meaningful names, and maybe even markdown quick help descriptions. The weights gradient in a neural net layer would look like this:
 ```swift
 /// mode for samples in batch
 let batch = TensorIndex.a
